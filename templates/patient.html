@@ -1,0 +1,29 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<h3>Patient List</h3>
+
+<table class="table">
+
+<tr>
+<th>Name</th>
+<th>Age</th>
+<th>Phone</th>
+<th>Symptoms</th>
+</tr>
+
+{% for p in patients %}
+
+<tr>
+<td>{{p.name}}</td>
+<td>{{p.age}}</td>
+<td>{{p.phone}}</td>
+<td>{{p.symptoms}}</td>
+</tr>
+
+{% endfor %}
+
+</table>
+
+{% endblock %}

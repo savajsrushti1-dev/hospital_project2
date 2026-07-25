@@ -1,0 +1,35 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="d-flex justify-content-between align-items-center mb-4 mt-3">
+    <h3 class="mb-0">All Doctors</h3>
+    <a href="/dashboard/" class="btn btn-secondary" style="width: auto;">Back to Dashboard</a>
+</div>
+
+<div class="table-responsive">
+    <table class="table mb-0">
+        <thead>
+            <tr>
+                <th>Name</th>
+                <th>Specialization</th>
+                <th>Phone</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for d in doctors %}
+            <tr>
+                <td>{{d.name}}</td>
+                <td>{{d.specialization}}</td>
+                <td>{{d.phone}}</td>
+            </tr>
+            {% empty %}
+            <tr>
+                <td colspan="3" class="text-center py-4 text-white-50">No doctors registered yet.</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+{% endblock %}

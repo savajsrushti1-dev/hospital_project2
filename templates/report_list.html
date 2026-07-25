@@ -1,0 +1,45 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="d-flex justify-content-between align-items-center mb-4 mt-3">
+    <h3 class="mb-0">Medical Reports</h3>
+    <a href="/dashboard/" class="btn btn-secondary" style="width: auto;">Back to Dashboard</a>
+</div>
+
+<div class="table-responsive">
+    <table class="table mb-0">
+        <thead>
+            <tr>
+                <th>Patient Name</th>
+                <th>Report Type</th>
+                <th>Assigned Doctor</th>
+                <th>Date Uploaded</th>
+                <th>File</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for report in reports %}
+            <tr>
+                <td>{{ report.patient.name }}</td>
+                <td>{{ report.report_type }}</td>
+                <td>{% if report.doctor %}{{ report.doctor.name }}{% else %}None{% endif %}</td>
+                <td>{{ report.date|date:"m/d/Y" }}</td>
+                <td>
+                    {% if report.report_file %}
+                        <a href="/view_report/{{ report.id }}/" class="btn btn-sm btn-outline-info" style="border-radius: 8px; padding: 4px 12px;">View Document</a>
+                    {% else %}
+                        No file attached
+                    {% endif %}
+                </td>
+            </tr>
+            {% empty %}
+            <tr>
+                <td colspan="5" class="text-center py-4 text-white-50">No medical reports found.</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+{% endblock %}

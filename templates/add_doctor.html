@@ -1,0 +1,26 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="d-flex justify-content-between align-items-center mb-4 mt-3">
+    <h3 class="mb-0">Add New Doctor</h3>
+    <a href="/dashboard/" class="btn btn-secondary" style="width: auto;">Back to Dashboard</a>
+</div>
+
+<form method="POST" autocomplete="off">
+{% csrf_token %}
+    <div class="mb-3">
+        <input type="text" name="name" class="custom-input" placeholder="Doctor Name" required>
+    </div>
+    <div class="row mb-3">
+        <div class="col-md-6 mb-3 mb-md-0">
+            <input type="text" name="specialization" class="custom-input" placeholder="Specialization" required>
+        </div>
+        <div class="col-md-6">
+            <input type="text" name="phone" class="custom-input" placeholder="Phone Number" required>
+        </div>
+    </div>
+    <button type="submit" class="mt-3">Save Doctor</button>
+</form>
+
+{% endblock %}
